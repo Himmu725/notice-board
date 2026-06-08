@@ -11,35 +11,35 @@ generator client {
 datasource db {
   provider = "postgresql"
 }
+
 generator client {
- provider = "prisma-client-js"
+  provider = "prisma-client-js"
 }
 
 datasource db {
- provider = "mysql"
- url      = env("DATABASE_URL")
+  provider = "mysql"
+  url      = env("DATABASE_URL")
 }
 
 model Notice {
- id          Int      @id @default(autoincrement())
- title       String
- body        String
- category    Category
- priority    Priority
- publishDate DateTime
- image       String?
- createdAt   DateTime @default(now())
- updatedAt   DateTime @updatedAt
+  id          Int       @id @default(autoincrement())
+  title       String
+  body        String    @db.Text
+  category    Category  @default(General)
+  priority    Priority  @default(Normal)
+  publishDate DateTime
+  imageUrl    String?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
 }
 
 enum Category {
- EXAM
- EVENT
- GENERAL
+  Exam
+  Event
+  General
 }
 
 enum Priority {
- NORMAL
- URGENT
+  Normal
+  Urgent
 }
-
